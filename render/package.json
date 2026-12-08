@@ -1,0 +1,13 @@
+{
+  "name": "changchangfandiao-render",
+  "private": true,
+  "type": "module",
+  "description": "Frame-exact MP4 export of the HTML video",
+  "scripts": {
+    "render": "node render.mjs",
+    "check": "node render.mjs --check"
+  },
+  "dependencies": {
+    "playwright-core": "^1.57.0"
+  }
+}

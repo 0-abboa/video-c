@@ -1,0 +1,4 @@
+tools/.venv/
+render/node_modules/
+render/out/
+.DS_Store
