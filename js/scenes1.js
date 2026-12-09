@@ -141,7 +141,7 @@ window.H = (function () {
     const small = H.text(R, '', 'serif', 0, 742, { width: '1920px', textAlign: 'center', fontSize: '50px', fontWeight: 300, letterSpacing: '.32em', color: 'var(--paper)' });
     const smallChars = chars(small, '这是中国目前最大的');
     const big = H.text(R, '信息茧房', 'serif', 0, 800, { width: '1920px', textAlign: 'center', fontSize: '196px', fontWeight: 900, letterSpacing: '.06em', lineHeight: '1.1' });
-    const lbl = H.text(R, 'THE INFORMATION COCOON', 'label', 0, 1030, { width: '1920px', textAlign: 'center', letterSpacing: '.6em', fontSize: '16px' });
+    const lbl = H.text(R, '信 息 的 茧 房', 'label', 0, 1030, { width: '1920px', textAlign: 'center', letterSpacing: '.6em', fontSize: '16px' });
     const a = S.at('a01'), hit = S.at('a01:信息'), b0 = S.beat.start;
     return t => {
       const form = P(t, b0 + .2, hit - b0 + .6, E.io2);
@@ -191,7 +191,7 @@ window.H = (function () {
     const top = H.text(R, '而是几乎所有中国网民', 'serif', 0, 300, { width: '1920px', textAlign: 'center', fontSize: '50px', fontWeight: 300, letterSpacing: '.24em' });
     const mid = H.text(R, '都难逃其魔爪的', 'serif', 0, 380, { width: '1920px', textAlign: 'center', fontSize: '50px', fontWeight: 300, letterSpacing: '.24em', color: 'var(--dim)' });
     const big = H.text(R, '隐形监狱', 'serif', 0, 470, { width: '1920px', textAlign: 'center', fontSize: '230px', fontWeight: 900, letterSpacing: '.08em' });
-    const lab = H.text(R, '<b>●</b> INVISIBLE · 隐形', 'label', 120, 960);
+    const lab = H.text(R, '<b>●</b> 隐形的牢笼', 'label', 120, 960);
     const a = S.at('a04'), mo = S.at('a04:魔爪'), hit = S.at('a04:监狱'), b0 = S.beat.start;
     return t => {
       const flash = Math.exp(-Math.max(0, t - hit) * 2.2) * (t >= hit ? 1 : 0);
@@ -266,7 +266,7 @@ window.H = (function () {
     const lab = H.text(R, '一期视频 · 约十分钟 · 请先看完再开骂', 'label', 0, 152, { width: '1760px', textAlign: 'right', letterSpacing: '.2em', fontSize: '18px' });
     const sub = H.text(R, '<span class="red">《</span>理性爱国<span class="red">》</span>', 'serif', 160, 330, { fontSize: '76px', fontWeight: 700, letterSpacing: '.08em' });
     const big = H.text(R, '中国最大的信息茧房', 'serif', 150, 440, { fontSize: '172px', fontWeight: 900, letterSpacing: '.02em', lineHeight: '1.1' });
-    const lab2 = H.text(R, 'ON THE LARGEST ECHO CHAMBER OF THE CHINESE INTERNET', 'label', 160, 910, { fontSize: '17px' });
+    const lab2 = H.text(R, '中国互联网上最大的回音壁', 'label', 160, 910, { fontSize: '17px' });
     const lab3 = H.text(R, '2026', 'label', 0, 910, { width: '1760px', textAlign: 'right', fontSize: '17px' });
     const b0 = S.beat.start, b1 = S.beat.end;
     return t => {
@@ -286,7 +286,7 @@ window.H = (function () {
     const doc = el('div', 'abs', R);
     Object.assign(doc.style, { left: '300px', top: '86px', width: '1320px', height: '820px', borderTop: '3px solid #141210', paddingTop: '30px' });
     H.text(doc, '免责声明', 'serif', 0, 34, { fontSize: '84px', fontWeight: 900, letterSpacing: '.12em' });
-    H.text(doc, 'DISCLAIMER — 请在开骂前阅读', 'label', 4, 150, { color: '#6e675a' });
+    H.text(doc, '免责声明 — 请在开骂前阅读', 'label', 4, 150, { color: '#6e675a' });
     H.text(doc, '第 0 条', 'label', 0, 40, { width: '1320px', textAlign: 'right', color: '#6e675a' });
     const r = el('div', 'rule', doc); Object.assign(r.style, { left: '0', top: '196px', width: '1320px' });
     const body = el('div', 'abs', doc); Object.assign(body.style, { left: '90px', top: '240px', width: '1180px', fontSize: '44px', lineHeight: '1.75', fontFamily: 'var(--serif)', fontWeight: 500, color: '#1a1815' });
@@ -304,7 +304,7 @@ window.H = (function () {
     const cur = el('span', '', box); Object.assign(cur.style, { position: 'absolute', top: '40px', width: '3px', height: '44px', background: '#e86a55' });
     H.text(box, '发送', 'sans', 600, 44, { fontSize: '28px', color: '#e86a55' });
     const angry = '你懂什么？你这种人就是……';
-    const st = H.stamp(R, '证毕<div class="mono" style="font-size:22px;letter-spacing:.3em;font-weight:600;margin-top:4px">Q.E.D.</div>', 1300, 300, { size: 96, r: -12 });
+    const st = H.stamp(R, '证毕<div class="mono" style="font-size:22px;letter-spacing:.3em;font-weight:600;margin-top:4px">如 此 而 已</div>', 1300, 300, { size: 96, r: -12 });
     const kb = S.at('b02:键盘'), stT = S.at('b03>+.15'), b0 = S.beat.start;
     return t => {
       tf(doc, { y: 20 * (1 - P(t, b0, .7)), o: P(t, b0, .5) });
@@ -346,7 +346,7 @@ window.H = (function () {
   S_.selfCheck = S => {
     const R = S.root; R.style.background = 'radial-gradient(ellipse at 50% 45%, #1a1d22 0%, #0c0d0f 75%)';
     H.text(R, '“', 'serif', 120, 40, { fontSize: '300px', fontWeight: 900, color: 'rgba(235,229,216,.12)', lineHeight: '1' });
-    const os = H.text(R, '内心 OS', 'label', 150, 120, { fontSize: '20px', color: '#9ab' });
+    const os = H.text(R, '内心独白', 'label', 150, 120, { fontSize: '20px', color: '#9ab' });
     const lineY = 470, x0 = 360, x1 = 1560;
     const track = el('div', 'abs', R); Object.assign(track.style, { left: x0 + 'px', top: lineY + 'px', width: (x1 - x0) + 'px', height: '2px', background: 'rgba(235,229,216,.5)' });
     for (let i = 0; i <= 20; i++) {
@@ -408,7 +408,7 @@ window.H = (function () {
     const R = S.root; R.classList.add('paper');
     const f = el('div', 'abs', R); Object.assign(f.style, { left: '360px', top: '110px', width: '1200px', height: '780px', border: '2px solid #1a1815', background: 'rgba(255,255,255,.18)' });
     H.text(f, '诊断报告', 'serif', 50, 40, { fontSize: '70px', fontWeight: 900, letterSpacing: '.16em' });
-    H.text(f, 'DIAGNOSTIC REPORT · No. 0001', 'label', 54, 136, { color: '#6e675a' });
+    H.text(f, '诊断报告 · 编号 0001', 'label', 54, 136, { color: '#6e675a' });
     H.text(f, '姓名：<b style="font-weight:700">你</b>　　科室：中文互联网　　自述：“理智”', 'sans', 54, 200, { fontSize: '28px', color: '#2a2621' });
     const r = el('div', 'rule', f); Object.assign(r.style, { left: '50px', top: '260px', width: '1100px' });
     const rows = [0, 1].map(i => {
@@ -454,7 +454,7 @@ window.H = (function () {
   S_.toc = S => {
     const R = S.root; R.classList.add('night');
     const k = H.cocoon(R, { seed: 11, n: 420 });
-    H.text(R, 'CONTENTS', 'label', 160, 150);
+    H.text(R, '目 录', 'label', 160, 150);
     const head = H.text(R, '本期只聊三件事', 'serif', 155, 190, { fontSize: '92px', fontWeight: 900, letterSpacing: '.06em' });
     const items = [
       ['d02', '01', '你为什么会被困在这个茧房里'],

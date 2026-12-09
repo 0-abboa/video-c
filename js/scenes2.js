@@ -7,8 +7,8 @@
   /* ── 底层逻辑：“受害者”的错觉 ── */
   S_.victim = S => {
     const R = S.root; R.classList.add('night');
-    H.text(R, 'FIG. 1 — 茧房的结构', 'label', 160, 150);
-    const layers = [['表层', '情绪', 'EMOTION'], ['中层', '叙事', 'NARRATIVE'], ['底层', '？', 'FOUNDATION']].map((l, i) => {
+    H.text(R, '图 1 — 茧房的结构', 'label', 160, 150);
+    const layers = [['表层', '情绪', '感受'], ['中层', '叙事', '故事'], ['底层', '？', '根基']].map((l, i) => {
       const box = el('div', 'abs', R);
       Object.assign(box.style, { left: '160px', top: (250 + i * 190) + 'px', width: '640px', height: '160px', border: '2px solid rgba(235,229,216,.45)' });
       H.text(box, l[0], 'label', 26, 22);
@@ -43,7 +43,7 @@
     el('div', 'shade-b', R); el('div', 'shade-t', R);
     const c1 = H.text(R, '<span class="k">●</span>弗吉尼亚州 · 罗阿诺克 · 城市农贸市场', 'caption', 120, 120);
     const c2 = H.text(R, '<span class="k">●</span>华盛顿州 · 西雅图 · 派克市场', 'caption', 120, 120);
-    const cr = H.text(R, 'PHOTO: CAROL M. HIGHSMITH / LIBRARY OF CONGRESS · PUBLIC DOMAIN', 'credit', 120, 160);
+    const cr = H.text(R, '摄影：卡罗尔·M·海史密斯 / 美国国会图书馆 · 公有领域', 'credit', 120, 160);
     const clock = H.text(R, '', 'caption', 0, 120, { width: '1800px', textAlign: 'right' });
     const t3 = S.at('e04'), b0 = S.beat.start, b1 = S.beat.end;
     return t => {
@@ -53,7 +53,7 @@
       p2.el.style.opacity = x; c2.style.opacity = x; c1.style.opacity = (1 - x) * P(t, b0 + .2, .5);
       cr.style.opacity = P(t, b0 + .4, .5) * .9;
       const mins = 9 * 60 + 14 + Math.floor((t - b0) * 3);
-      clock.textContent = x < .5 ? `SAT  ${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')} AM` : 'TUE  06:52 PM';
+      clock.textContent = x < .5 ? `周六  ${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}` : '周二  18:52';
       clock.style.opacity = P(t, b0 + .3, .5) * .8;
     };
   };
@@ -79,7 +79,7 @@
     const tag = targets.map((p, i) => H.text(inner, ['极端评论', '政客发言'][i], 'serif', p.x * Z + 34, p.y * Z - 30, { fontSize: '40px', fontWeight: 900, color: '#fff', textShadow: '0 0 12px #000' }));
     const handle = el('div', 'abs', R); Object.assign(handle.style, { width: '150px', height: '34px', background: '#1c1b19', borderRadius: '6px', transformOrigin: '0 50%', boxShadow: '0 0 0 2px #45423c' });
     const cap = H.text(R, '<span class="k">●</span>外网（示意） · 每一个点，都是一条普通的评论', 'caption', 120, 110);
-    const cr = H.text(R, "EARTH'S CITY LIGHTS · NASA · PUBLIC DOMAIN", 'credit', 120, 148);
+    const cr = H.text(R, '地球夜景 · 美国国家航空航天局 · 公有领域', 'credit', 120, 148);
     const ratio = H.text(R, '', 'mono', 0, 900, { width: '1800px', textAlign: 'right', fontSize: '44px', color: 'var(--red)', fontWeight: 600 });
     const tl = H.text(R, '极少数', 'serif', 0, 960, { width: '1800px', textAlign: 'right', fontSize: '28px', letterSpacing: '.3em', color: 'var(--dim)' });
     const a = S.at('e05'), mg = S.at('e05:放大镜'), few = S.at('e05:极少数'), pol = S.at('e05:政客'), b1 = S.beat.end;
@@ -104,7 +104,7 @@
       innerRed.forEach((d, i) => { d.style.opacity = P(t, [few, pol][i] - .25, .3); });
       tag.forEach((d, i) => { d.style.opacity = P(t, [few, pol][i] + .1, .3); });
       const n = t < few ? 0 : t < pol ? 1 : 2;
-      ratio.textContent = n ? `${n} / 1,000,000` : '';
+      ratio.textContent = n ? `百万分之 ${n}` : '';
       show(ratio, t, few, { d: .3, y: 0 }); show(tl, t, few + .2, { d: .4, y: 0 });
     };
   };
@@ -119,7 +119,7 @@
     Object.assign(th.style, { left: '0', top: '0', width: '372px', height: '186px', borderRadius: '12px', background: `radial-gradient(circle at ${30 + (i * 23) % 50}% ${40 + (i * 17) % 30}%, hsla(${hue},70%,45%,.9), hsla(${hue},40%,12%,1) 60%), #111` });
     H.text(th, hot ? '热' : '荐', 'sans', 12, 10, { fontSize: '17px', background: 'var(--red)', color: '#fff', padding: '1px 8px', borderRadius: '4px', fontWeight: 700 });
     H.text(c, HEADLINES[i % HEADLINES.length], 'sans', 2, 198, { width: '370px', fontSize: '24px', fontWeight: 700, lineHeight: '1.35', color: '#eee' });
-    H.text(c, `营销号${'ABCDEFGH'[i % 8]} · ${(10 + (i * 7) % 90)}万 阅读`, 'mono', 2, 268, { fontSize: '15px', color: '#888' });
+    H.text(c, `营销号${'甲乙丙丁戊己庚辛'[i % 8]} · ${(10 + (i * 7) % 90)}万 阅读`, 'mono', 2, 268, { fontSize: '15px', color: '#888' });
     return c;
   }
   S_.feedLoop = S => {
@@ -169,7 +169,7 @@
     const ecg = U.svg('svg', { width: 1920, height: 300, style: 'position:absolute;left:0;top:640px;overflow:visible' }, R);
     const path = U.svg('path', { fill: 'none', stroke: 'var(--red)', 'stroke-width': 3, 'stroke-linejoin': 'round' }, ecg);
     const bpm = H.text(R, '', 'mono', 1460, 560, { fontSize: '56px', color: 'var(--red)', fontWeight: 600 });
-    H.text(R, 'HEART RATE', 'label', 1464, 530);
+    H.text(R, '心 率', 'label', 1464, 530);
     const big = H.text(R, '被全球迫害', 'serif', 0, 290, { width: '1920px', textAlign: 'center', fontSize: '200px', fontWeight: 900, letterSpacing: '.04em' });
     const q = H.text(R, '的错觉', 'serif', 0, 520, { width: '1920px', textAlign: 'center', fontSize: '48px', fontWeight: 300, letterSpacing: '.4em', color: 'var(--dim)' });
     const tint = el('div', 'fill', R); tint.style.background = 'radial-gradient(ellipse at 50% 50%, rgba(217,67,42,0) 30%, rgba(217,67,42,.35))';
@@ -177,7 +177,7 @@
     return t => {
       const heat = P(t, b0, b1 - b0, E.in2);
       const rate = lerp(76, 152, heat);
-      bpm.textContent = Math.round(rate) + ' BPM';
+      bpm.textContent = Math.round(rate) + ' 次/分';
       // ecg trace scrolling
       const beat = 60 / rate;
       let d = '';
@@ -240,7 +240,7 @@
     const left = el('div', 'abs', R), right = el('div', 'abs', R);
     [left, right].forEach((h, i) => Object.assign(h.style, { left: i ? '960px' : '120px', top: '640px', width: '840px', height: '6px', background: 'var(--paper)', transformOrigin: i ? '100% 50%' : '0 50%' }));
     const lab = H.text(R, '底线', 'serif', 130, 670, { fontSize: '48px', fontWeight: 900, letterSpacing: '.3em' });
-    const labE = H.text(R, 'BOTTOM LINE', 'label', 136, 740);
+    const labE = H.text(R, '最后的防线', 'label', 136, 740);
     const fin = H.text(R, '就可以毫无底线', 'serif', 0, 820, { width: '1920px', textAlign: 'center', fontSize: '110px', fontWeight: 900, color: 'var(--red)' });
     const snap = S.at('e10:毫无底线'), b0 = S.beat.start;
     return t => {
@@ -362,7 +362,7 @@
     const panel = el('div', 'abs', R);
     Object.assign(panel.style, { left: '560px', top: '330px', width: '800px', height: '360px', background: 'rgba(10,4,4,.88)', border: '2px solid var(--red)', padding: '34px 40px' });
     H.text(panel, '辱华等级', 'serif', 40, 30, { fontSize: '44px', fontWeight: 900 });
-    H.text(panel, 'OFFENSE LEVEL', 'label', 44, 90);
+    H.text(panel, '由轻到重', 'label', 44, 90);
     const segs = [];
     for (let i = 0; i < 10; i++) { const s = el('div', 'abs', panel); Object.assign(s.style, { left: (40 + i * 72) + 'px', top: '150px', width: '60px', height: '120px', background: '#3a1410' }); segs.push(s); }
     const lv = H.text(panel, '', 'mono', 40, 290, { fontSize: '26px', color: 'var(--red)' });
@@ -372,7 +372,7 @@
       dm.update(t);
       const k = P(t, hit - .4, 1.2, E.out3);
       segs.forEach((s, i) => { s.style.background = k * 10 > i ? (i > 6 ? '#ff3b22' : '#d9432a') : '#3a1410'; });
-      lv.textContent = k > .02 ? `LEVEL ${Math.min(10, Math.ceil(k * 10))} / 10 ${k > .99 ? '· 最高级' : ''}` : '';
+      lv.textContent = k > .02 ? `等级 ${Math.min(10, Math.ceil(k * 10))} / 10 ${k > .99 ? '· 最高级' : ''}` : '';
       show(panel, t, b0, { d: .35, s: .9, y: 0 });
       const j = P(t, f10, .2) * 6;
       tf(big, { o: P(t, f10 + .2, .25), x: Math.sin(t * 70) * j, y: Math.cos(t * 55) * j, s: lerp(1.2, 1, P(t, f10 + .2, .5, E.outExpo)) });
@@ -391,8 +391,8 @@
       const v = el('div', 'abs', g); Object.assign(v.style, { left: '0', top: '420px' });
       return { g, it, v };
     };
-    const L = side(150, '外面说', 'THEY SAY', '随口一句不友好的话', '', true);
-    const Rr = side(1050, '我们说', 'WE SAY', '侮辱别人的灾难', '', false);
+    const L = side(150, '外面说', '原 话', '随口一句不友好的话', '', true);
+    const Rr = side(1050, '我们说', '演 绎', '侮辱别人的灾难', '', false);
     const s1 = H.stamp(L.v, '辱华<br><span style="font-size:.5em;letter-spacing:.3em">全网封杀</span>', 0, 0, { size: 110, r: -6 });
     s1.el.style.mixBlendMode = 'normal';
     const hu = H.text(Rr.v, '<span style="color:var(--dim)">“</span>幽默<span style="color:var(--dim)">”</span>', 'serif', 0, 10, { fontSize: '130px', fontWeight: 200, color: 'var(--paper)' });

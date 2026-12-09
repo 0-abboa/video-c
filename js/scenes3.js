@@ -51,12 +51,12 @@
     const R = S.root; R.style.background = '#0e0f10';
     const card = el('div', 'abs', R);
     Object.assign(card.style, { left: '560px', top: '150px', width: '800px', height: '560px', background: '#f5f5f3', borderRadius: '18px', color: '#111', padding: '36px', fontFamily: 'var(--sans)' });
-    card.innerHTML = '<div style="display:flex;gap:16px;align-items:center"><div style="width:64px;height:64px;border-radius:50%;background:#9aa6b2"></div><div><div style="font-size:26px;font-weight:700">user_83125</div><div class="mono" style="font-size:18px;color:#777">@user_83125 · 2h</div></div></div>';
+    card.innerHTML = '<div style="display:flex;gap:16px;align-items:center"><div style="width:64px;height:64px;border-radius:50%;background:#9aa6b2"></div><div><div style="font-size:26px;font-weight:700">user_83125</div><div class="mono" style="font-size:18px;color:#777">@user_83125 · 2 小时前</div></div></div>';
     const body = el('div', '', card); body.style.cssText = 'margin-top:30px';
     for (let l = 0; l < 4; l++) el('div', '', body).style.cssText = `height:26px;margin:16px 0;width:${[92, 80, 96, 50][l]}%;background:#d9d9d6;border-radius:4px`;
     const ban = el('div', 'abs', card);
     Object.assign(ban.style, { left: '0', top: '0', width: '800px', height: '560px', borderRadius: '18px', background: 'rgba(245,245,243,.96)', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '60px' });
-    ban.innerHTML = '<div style="font-size:54px;font-weight:800;letter-spacing:-.01em">Account suspended</div><div style="font-size:26px;color:#555;margin-top:16px;line-height:1.5">This account has been suspended for violating the rules against hateful conduct.</div><div class="mono" style="font-size:17px;color:#999;margin-top:30px">(generic illustration)</div>';
+    ban.innerHTML = '<div style="font-size:54px;font-weight:800;letter-spacing:-.01em">账号已被停用</div><div style="font-size:26px;color:#555;margin-top:16px;line-height:1.5">该账号因违反仇恨言论相关规定，已被停用。</div><div class="mono" style="font-size:17px;color:#999;margin-top:30px">（示意图）</div>';
     const cn = H.text(R, '账号，大概率保不住', 'serif', 0, 770, { width: '1920px', textAlign: 'center', fontSize: '70px', fontWeight: 900 });
     const lab = H.text(R, '外网 · 公开的种族歧视言论', 'label', 0, 110, { width: '1920px', textAlign: 'center' });
     const a = S.at('g04'), sk = S.at('g04:肤色'), bz = S.at('g04:保不住');
@@ -113,13 +113,13 @@
     const R = S.root; R.classList.add('paper');
     const sheet = el('div', 'abs', R);
     Object.assign(sheet.style, { left: '170px', top: '90px', width: '880px', height: '900px', background: '#f6f2e8', boxShadow: '0 20px 60px rgba(60,45,25,.25)', padding: '60px 64px', color: '#1d1b18', transform: 'rotate(-1.2deg)' });
-    sheet.innerHTML = `<div class="mono" style="font-size:16px;letter-spacing:.2em;color:#8a8273">GRADE 11 · COURSE SYLLABUS</div>
-      <div style="font-family:Georgia,serif;font-size:50px;font-weight:700;margin:10px 0 6px">U.S. History</div>
-      <div style="font-family:Georgia,serif;font-size:26px;color:#555;margin-bottom:28px">Unit 6 — Exclusion, Injustice &amp; Civil Rights</div>
+    sheet.innerHTML = `<div class="mono" style="font-size:16px;letter-spacing:.2em;color:#8a8273">十一年级 · 课程大纲</div>
+      <div style="font-family:Georgia,serif;font-size:50px;font-weight:700;margin:10px 0 6px">美国历史</div>
+      <div style="font-family:Georgia,serif;font-size:26px;color:#555;margin-bottom:28px">第六单元 —— 排斥、不公与民权</div>
       <div class="rl" style="height:2px;background:#1d1b18;margin-bottom:24px"></div>`;
-    const items = ['The Trail of Tears (1830s)', 'Slavery &amp; the Jim Crow era', 'The Chinese Exclusion Act (1882)', 'Japanese American incarceration (1942–45)', 'The Civil Rights Movement'];
+    const items = ['血泪之路（1830 年代）', '奴隶制与种族隔离时代', '《排华法案》（1882）', '日裔美国人拘禁营（1942–45）', '民权运动'];
     const its = items.map((txt, i) => {
-      const d = el('div', '', sheet, `<span class="mono" style="color:#a5301d;font-size:18px;margin-right:18px">W${String(i + 3).padStart(2, '0')}</span>${txt}`);
+      const d = el('div', '', sheet, `<span class="mono" style="color:#a5301d;font-size:18px;margin-right:18px">第${i + 3}周</span>${txt}`);
       d.style.cssText = `font-family:Georgia,serif;font-size:31px;margin:0 0 26px;${i === 2 ? 'background:linear-gradient(transparent 55%, rgba(217,67,42,.28) 55%);display:inline-block' : ''}`;
       if (i !== 2) d.style.display = 'block';
       el('br', '', sheet);
@@ -128,8 +128,8 @@
     const note = H.text(R, '自己的黑历史', 'brush', 1070, 330, { fontSize: '76px', color: 'var(--red2)', transform: 'rotate(-6deg)' });
     // reading list: book spines
     const shelf = el('div', 'abs', R); Object.assign(shelf.style, { left: '1140px', top: '470px', width: '640px', height: '440px' });
-    H.text(shelf, 'READING LIST · 阅读清单', 'label', 0, -10, { color: '#6e675a' });
-    const books = [['反种族歧视', 'ANTI-RACISM', '#2f3a32'], ['反宗教歧视', 'RELIGIOUS TOLERANCE', '#5a2a22'], ['反文化歧视', 'CULTURAL RESPECT', '#2b3346'], ['', '', '#7a6a4a'], ['', '', '#3d3d3a'], ['', '', '#6b3b2e']];
+    H.text(shelf, '阅 读 清 单', 'label', 0, -10, { color: '#6e675a' });
+    const books = [['反种族歧视', '种 族', '#2f3a32'], ['反宗教歧视', '宗 教', '#5a2a22'], ['反文化歧视', '文 化', '#2b3346'], ['', '', '#7a6a4a'], ['', '', '#3d3d3a'], ['', '', '#6b3b2e']];
     const bs = books.map(([cn, en, col], i) => {
       const b = el('div', 'abs', shelf);
       const w = i < 3 ? 104 : 46 + i * 6;
@@ -159,8 +159,8 @@
       const k = H.text(R, cr, 'credit', x, 156 + h);
       return { f, p, c, k };
     };
-    const A = fr(230, IMG + 'exclusion-act-1882.jpg', 660, 760, '<span class="k">●</span>1882年《排华法案》原件', 'U.S. NATIONAL ARCHIVES · PUBLIC DOMAIN');
-    const B = fr(1030, IMG + 'only-one-barred-out-1882.jpg', 660, 760, '<span class="k">●</span>同年漫画《唯一被拒之门外的人》', 'FRANK LESLIE’S ILLUSTRATED, 1882 · LIBRARY OF CONGRESS · PD');
+    const A = fr(230, IMG + 'exclusion-act-1882.jpg', 660, 760, '<span class="k">●</span>1882年《排华法案》原件', '美国国家档案馆 · 公有领域');
+    const B = fr(1030, IMG + 'only-one-barred-out-1882.jpg', 660, 760, '<span class="k">●</span>同年漫画《唯一被拒之门外的人》', '《弗兰克·莱斯利画报》1882 年 · 美国国会图书馆 · 公有领域');
     const circ = U.svg('svg', { width: 660, height: 760, style: 'position:absolute;left:230px;top:90px;overflow:visible' }, R);
     const cp = U.svg('path', { d: 'M 60 200 C 140 150, 560 140, 620 210 C 660 270, 520 300, 330 300 C 140 300, 20 270, 70 200', fill: 'none', stroke: 'var(--red)', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-dasharray': 1500, 'stroke-dashoffset': 1500 }, circ);
     const w1 = H.text(R, '错误', 'brush', 760, 180, { fontSize: '110px', color: 'var(--red)', transform: 'rotate(-8deg)', textShadow: '0 4px 20px rgba(0,0,0,.6)' });
@@ -260,7 +260,7 @@
       c.textContent = txt;
       return c;
     });
-    const sl = H.text(R, '偷换概念 · SLEIGHT OF HAND', 'label', 0, 900, { width: '1920px', textAlign: 'center' });
+    const sl = H.text(R, '偷 换 概 念', 'label', 0, 900, { width: '1920px', textAlign: 'center' });
     const a = S.at('h01'), w = S.at('h01:赢麻了'), sw = S.at('h01:偷换');
     const xs = [460, 810, 1160];
     return t => {
@@ -327,11 +327,11 @@
   }
   S_.safetyNet = S => {
     const R = S.root; R.classList.add('paper');
-    H.text(R, 'FIG. 2 — 现实逻辑 · 美国', 'label', 150, 110);
+    H.text(R, '图 2 — 现实逻辑 · 美国', 'label', 150, 110);
     const title = H.text(R, '底层的“文盲”，从何而来？', 'serif', 146, 150, { fontSize: '62px', fontWeight: 900 });
     const L = ladder(R, 820, 260, 520, 9);
     H.text(R, '教育', 'serif', 960, 270, { fontSize: '40px', fontWeight: 700 });
-    H.text(R, 'EDUCATION', 'label', 962, 326, { color: '#7b7466' });
+    H.text(R, '向上的梯子', 'label', 962, 326, { color: '#7b7466' });
     const climbers = [0, 1, 2].map(i => figure(R, '#3e4a5a'));
     const net = U.svg('svg', { width: 1300, height: 200, style: 'position:absolute;left:300px;top:770px;overflow:visible' }, R);
     let nd = '';
@@ -369,7 +369,7 @@
   /* ── 我们：没有兜底，只有卷 ── */
   S_.noNet = S => {
     const R = S.root; R.classList.add('paper');
-    H.text(R, 'FIG. 3 — 现实逻辑 · 我们', 'label', 150, 110);
+    H.text(R, '图 3 — 现实逻辑 · 我们', 'label', 150, 110);
     const title = H.text(R, '没有兜底，只有往上爬', 'serif', 146, 150, { fontSize: '62px', fontWeight: 900 });
     const L = ladder(R, 820, 160, 820, 15);
     const door = el('div', 'abs', R); Object.assign(door.style, { left: '852px', top: '60px', width: '56px', height: '90px', border: '3px solid #1a1815', background: 'rgba(255,236,190,0)' });
@@ -409,15 +409,15 @@
       H.text(c, txt, 'serif', 36, 80, { fontSize: '56px', fontWeight: 900, width: '490px', lineHeight: '1.35' });
       return c;
     };
-    const A = card(150, 250, '别人社会福利<br>放任出来的代价', 'A · THEIR SIDE EFFECT');
-    const vs = H.text(R, 'vs', 'mono', 760, 360, { fontSize: '54px', color: 'var(--dim)' });
-    const B = card(880, 250, '我们普通人<br>拼尽血汗的成绩', 'B · OUR SWEAT');
+    const A = card(150, 250, '别人社会福利<br>放任出来的代价', '甲 · 他人的副作用');
+    const vs = H.text(R, '对', 'mono', 760, 360, { fontSize: '54px', color: 'var(--dim)' });
+    const B = card(880, 250, '我们普通人<br>拼尽血汗的成绩', '乙 · 我们的汗水');
     const eq = H.text(R, '=', 'serif', 1490, 300, { fontSize: '170px', fontWeight: 300 });
     const ne = el('div', 'abs', R); Object.assign(ne.style, { left: '1505px', top: '390px', width: '90px', height: '10px', background: 'var(--red)', transform: 'rotate(-62deg)' });
     const win = H.stamp(R, '赢麻了', 1590, 330, { size: 70, r: -8 });
     win.el.style.mixBlendMode = 'normal';
     const no = H.text(R, '这根本不叫赢', 'serif', 0, 650, { width: '1920px', textAlign: 'center', fontSize: '96px', fontWeight: 900 });
-    const err = H.text(R, 'LOGIC ERROR · 逻辑错乱', 'mono', 0, 800, { width: '1920px', textAlign: 'center', fontSize: '46px', color: 'var(--red)', letterSpacing: '.2em', fontWeight: 600 });
+    const err = H.text(R, '逻 辑 错 乱', 'mono', 0, 800, { width: '1920px', textAlign: 'center', fontSize: '46px', color: 'var(--red)', letterSpacing: '.2em', fontWeight: 600 });
     const a = S.at('h10'), b = S.at('h10:对比'), y = S.at('h11:赢麻了'), nw = S.at('h12:不叫赢'), le = S.at('h12:逻辑错乱');
     const all = [A, vs, B, eq, ne, win.el];
     return t => {

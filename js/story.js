@@ -39,7 +39,7 @@ window.STORY = [
 
   /* ───────────── chapter one ───────────── */
   { id: 'ch1', scene: 'chapter', lines: [], dur: 3, subs: false, music: 'none', chapter: '壹 · 受害者的错觉',
-    p: { num: '壹', title: '受害者的错觉', en: 'PART 01 / 03', sub: '你为什么会被困在这个茧房里' },
+    p: { num: '壹', title: '受害者的错觉', en: '第一部分 · 共三部分', sub: '你为什么会被困在这个茧房里' },
     sfx: [[0, 'hit', { v: .6 }], [.05, 'whoosh', { d: .6, v: .2 }]] },
   { id: 'victim', scene: 'victim', lines: ['e01', 'e02'], lead: .3, music: 'theme',
     sfx: [['e02:受害者', 'thud', { v: .45 }], ['e02:错觉', 'glitch', { d: .2, v: .08 }]] },
@@ -58,7 +58,7 @@ window.STORY = [
 
   /* ───────────── chapter two ───────────── */
   { id: 'ch2', scene: 'chapter', lines: [], dur: 3, subs: false, music: 'none', chapter: '贰 · 双重标准',
-    p: { num: '贰', title: '双重标准', en: 'PART 02 / 03', sub: '习以为常的双标，与盲目的种族歧视' },
+    p: { num: '贰', title: '双重标准', en: '第二部分 · 共三部分', sub: '习以为常的双标，与盲目的种族歧视' },
     sfx: [[0, 'hit', { v: .6 }], [.05, 'whoosh', { d: .6, v: .2 }]] },
   { id: 'jokes', scene: 'jokeFeed', lines: ['f01', 'f02', 'f03'], lead: .3, gap: .6, tail: .5, music: 'curious', nosub: ['f02', 'f03'],
     sfx: [['f02', 'pop', { v: .12 }], ['f02:吗+.3', 'pop', { v: .1, f: 420 }], ['f02>', 'pop', { v: .14 }], ['f02>+.25', 'pop', { v: .12, f: 480 }], ['f03', 'pop', { v: .12 }], ['f03>', 'pop', { v: .14 }], ['f03>+.2', 'pop', { v: .12, f: 520 }]] },
@@ -96,7 +96,7 @@ window.STORY = [
 
   /* ───────────── chapter three ───────────── */
   { id: 'ch3', scene: 'chapter', lines: [], dur: 3, subs: false, music: 'none', chapter: '叁 · 赢麻了',
-    p: { num: '叁', title: '赢麻了', en: 'PART 03 / 03', sub: '虚假的优越感，与荒诞的现实' },
+    p: { num: '叁', title: '赢麻了', en: '第三部分 · 共三部分', sub: '虚假的优越感，与荒诞的现实' },
     sfx: [[0, 'hit', { v: .6 }], [.05, 'whoosh', { d: .6, v: .2 }]] },
   { id: 'swap', scene: 'conceptSwap', lines: ['h01'], lead: .3, tail: .3, music: 'curious',
     sfx: [['h01:偷换', 'whoosh', { d: .35, v: .18 }], ['h01:偷换+.45', 'whoosh', { d: .35, v: .18, from: .6, to: -.6 }], ['h01:概念', 'whoosh', { d: .35, v: .18 }]] },

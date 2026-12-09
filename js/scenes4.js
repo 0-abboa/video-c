@@ -16,7 +16,7 @@
       const pct = H.text(g, '', 'mono', 0, -60, { width: '220px', textAlign: 'center', fontSize: '30px' });
       return { g, fill, pct };
     };
-    const A = gauge(560, '共情能力', 'EMPATHY'), B = gauge(1140, '优越感', 'SUPERIORITY');
+    const A = gauge(560, '共情能力', '理解他人'), B = gauge(1140, '优越感', '俯视他人');
     A.fill.style.background = '#8fb3a8'; B.fill.style.background = 'var(--red)';
     const spill = [];
     for (let i = 0; i < 14; i++) { const d = el('div', 'abs', R); Object.assign(d.style, { width: '14px', height: '14px', borderRadius: '50%', background: 'var(--red)' }); spill.push(d); }
@@ -91,7 +91,7 @@
     const p = H.photo(R, IMG + 'roanoke-city-market.jpg', { pos: '50% 70%' });
     el('div', 'shade-b', R); el('div', 'shade-t', R);
     const c = H.text(R, '<span class="k">●</span>友善地生活 · 平静地工作', 'caption', 120, 120);
-    const cr = H.text(R, 'PHOTO: CAROL M. HIGHSMITH / LIBRARY OF CONGRESS · PUBLIC DOMAIN', 'credit', 120, 158);
+    const cr = H.text(R, '摄影：卡罗尔·M·海史密斯 / 美国国会图书馆 · 公有领域', 'credit', 120, 158);
     const b0 = S.beat.start, b1 = S.beat.end;
     return t => {
       p.kb(t, b0, b1, { s: 1.35, x: -60, y: -60 }, { s: 1.18, x: 0, y: -10 });
@@ -110,7 +110,7 @@
     el('div', '', head, '<div style="font-size:27px;font-weight:700">留学生小林</div><div class="mono" style="font-size:17px;color:#8b8d90">3分钟前 · 来自 美国</div>');
     el('div', '', card, '今天在图书馆泡了一下午，人很少，很安静。').style.cssText = 'font-size:31px;padding:6px 30px 18px;line-height:1.5';
     const pic = el('div', '', card); pic.style.cssText = `margin:0 30px;height:300px;border-radius:10px;background:url(${IMG}loc-reading-room.jpg) center 60%/cover`;
-    const cr = el('div', 'mono', card, 'PHOTO: CAROL M. HIGHSMITH / LOC · PUBLIC DOMAIN'); cr.style.cssText = 'font-size:12px;color:#666;padding:6px 30px 0';
+    const cr = el('div', 'mono', card, '摄影：卡罗尔·M·海史密斯 / 美国国会图书馆 · 公有领域'); cr.style.cssText = 'font-size:12px;color:#666;padding:6px 30px 0';
     const list = el('div', '', card); list.style.cssText = 'margin-top:10px';
     const mk = (seed, name, txt, col) => { const c = H.comment(list, { seed, name, text: txt, av: 48, color: col }); c.el.style.padding = '16px 30px'; c.tx.style.fontSize = '28px'; c.like.innerHTML = H.heart + (seed * 37 % 900 + 20); c.el.style.display = 'none'; return c; };
     const cs = [
@@ -150,7 +150,7 @@
     }
     const line = el('div', 'abs', R); Object.assign(line.style, { left: '0', top: '200px', width: '4px', height: '720px', background: 'var(--red)', boxShadow: '0 0 30px 8px rgba(217,67,42,.6)' });
     const h = H.text(R, '针对同胞的无差别审查', 'serif', 150, 90, { fontSize: '70px', fontWeight: 900 });
-    const lab = H.text(R, 'SCANNING …', 'label', 0, 120, { width: '1770px', textAlign: 'right' });
+    const lab = H.text(R, '扫 描 中 …', 'label', 0, 120, { width: '1770px', textAlign: 'right' });
     const a = S.at('i11'), b1 = S.beat.end;
     return t => {
       const x = lerp(100, 1820, P(t, a, b1 - a - .2, E.io2));
@@ -259,7 +259,7 @@
     const R = S.root; R.classList.add('night');
     const frame = el('div', 'abs', R); Object.assign(frame.style, { left: '560px', top: '330px', width: '800px', height: '450px', border: '2px solid rgba(235,229,216,.55)', background: '#141311' });
     H.text(frame, '本视频', 'serif', 0, 160, { width: '800px', textAlign: 'center', fontSize: '80px', fontWeight: 900, color: 'rgba(235,229,216,.75)' });
-    H.text(frame, 'THIS VIDEO', 'label', 0, 270, { width: '800px', textAlign: 'center' });
+    H.text(frame, '说的就是它', 'label', 0, 270, { width: '800px', textAlign: 'center' });
     const labs = ['公知', '带路党', '精日', '美分', '罕见', '殖人', '理中客'];
     const r = rng(4);
     const hats = labs.map((l, i) => {
@@ -387,7 +387,7 @@
   /* ── appendix title ── */
   S_.coldFact = S => {
     const R = S.root; R.style.background = '#070706';
-    const lab = H.text(R, 'APPENDIX · 附录', 'label', 0, 330, { width: '1920px', textAlign: 'center', letterSpacing: '.5em' });
+    const lab = H.text(R, '附 录', 'label', 0, 330, { width: '1920px', textAlign: 'center', letterSpacing: '.5em' });
     const t1 = H.text(R, '一个关于茧的冷知识', 'serif', 0, 400, { width: '1920px', textAlign: 'center', fontSize: '110px', fontWeight: 900, letterSpacing: '.06em' });
     const sk = U.svg('svg', { width: 240, height: 160, viewBox: '0 0 240 160', style: 'position:absolute;left:840px;top:600px' }, R);
     sk.innerHTML = '<ellipse cx="120" cy="80" rx="100" ry="56" fill="none" stroke="#ebe5d8" stroke-width="2.5"/>' + [...Array(9)].map((_, i) => `<path d="M ${40 + i * 18} ${36 + Math.abs(4 - i) * 4} Q ${60 + i * 14} 80 ${40 + i * 18} ${124 - Math.abs(4 - i) * 4}" fill="none" stroke="rgba(235,229,216,.5)" stroke-width="1.5"/>`).join('');
@@ -401,7 +401,7 @@
     const band = el('div', 'abs', R); Object.assign(band.style, { left: '0', top: '230px', width: '1920px', height: '560px', overflow: 'hidden', borderTop: '1px solid rgba(235,229,216,.2)', borderBottom: '1px solid rgba(235,229,216,.2)' });
     const img = el('div', 'abs', band); Object.assign(img.style, { left: '0', top: '0', width: (6411 * 560 / 490) + 'px', height: '560px', backgroundImage: `url(${IMG}liangkai-sericulture-scroll.jpg)`, backgroundSize: '100% 100%', filter: 'sepia(.2) contrast(1.05)' });
     const cap = H.text(R, '<span class="k">●</span>南宋 · 梁楷《蚕织图》（局部）', 'caption', 120, 140);
-    const cr = H.text(R, 'LIANG KAI, SERICULTURE, C. 1200s · PUBLIC DOMAIN', 'credit', 120, 178);
+    const cr = H.text(R, '南宋 · 梁楷《蚕织图》· 约 13 世纪 · 公有领域', 'credit', 120, 178);
     const b0 = S.beat.start, b1 = S.beat.end;
     return t => {
       tf(img, { x: lerp(-1400, -3000, P(t, b0, b1 - b0 + 1, E.lin)) });
@@ -420,7 +420,7 @@
     const r = rng(5);
     for (let i = 0; i < 16; i++) { const s = el('div', 'abs', R); Object.assign(s.style, { width: '160px', height: '160px', borderRadius: '50%', background: 'radial-gradient(rgba(255,255,255,.22), rgba(255,255,255,0) 70%)' }); steam.push({ s, x: 640 + r.range(-120, 120), ph: r.range(0, 4), sp: r.range(.25, .4) }); }
     const cap = H.text(R, '<span class="k">●</span>缫丝 · 煮茧抽丝（老照片）', 'caption', 120, 120);
-    const cr = H.text(R, 'REELING THE SILK FROM THE COCOONS · RIJKSMUSEUM · CC0', 'credit', 120, 158);
+    const cr = H.text(R, '缫丝 · 煮茧抽丝（老照片）· 荷兰国立博物馆 · CC0', 'credit', 120, 158);
     const b0 = S.beat.start, b1 = S.beat.end, hot = S.at('l03:高温');
     return t => {
       p.kb(t, b0, b1, { s: 1.08, x: 60, y: 0 }, { s: 1.32, x: 260, y: -160 });
@@ -500,7 +500,7 @@
     const big = H.text(R, '破茧', 'serif', 150, 260, { fontSize: '260px', fontWeight: 900, lineHeight: '1' });
     const sub = H.text(R, '不需要你立刻改变什么立场', 'serif', 160, 560, { fontSize: '50px', fontWeight: 300, letterSpacing: '.12em' });
     const three = H.text(R, '只需要先问自己 <b class="red" style="font-weight:900">三个问题</b>', 'serif', 160, 650, { fontSize: '50px', fontWeight: 300, letterSpacing: '.12em' });
-    const cr = H.text(R, 'BOMBYX MORI · WIKIMEDIA COMMONS · CC0', 'credit', 160, 990);
+    const cr = H.text(R, '家蚕 · 维基共享资源 · CC0', 'credit', 160, 990);
     const b0 = S.beat.start, b1 = S.beat.end, q = S.at('l10');
     return t => {
       p.kb(t, b0, b1, { s: 1.06, x: 0, y: 0 }, { s: 1.18, x: -80, y: 10 });
@@ -591,7 +591,7 @@
     logo.innerHTML = '<div class="rule" style="position:relative;width:640px;margin:0 auto 26px;background:rgba(235,229,216,.5)"></div><div class="serif" style="font-size:180px;font-weight:900;letter-spacing:.12em;line-height:1">唱唱<span style="color:var(--red)">反</span>调</div><div class="rule" style="position:relative;width:640px;margin:30px auto 0;background:rgba(235,229,216,.5)"></div>';
     const tag = H.text(R, '不为反对而反对 · 只是多一个声部', 'label', 0, 560, { width: '1920px', textAlign: 'center', letterSpacing: '.4em' });
     const end1 = H.text(R, '我们下期见', 'serif', 0, 820, { width: '1920px', textAlign: 'center', fontSize: '46px', fontWeight: 300, letterSpacing: '.5em' });
-    const credits = H.text(R, '图像：Library of Congress（Carol M. Highsmith）· U.S. National Archives · NASA · Rijksmuseum · Wikimedia Commons —— 公有领域 / CC0<br>字体：Noto Serif SC · Noto Sans SC · Ma Shan Zheng · JetBrains Mono（SIL OFL）　旁白：合成语音　音效与配乐：程序实时生成', 'mono', 0, 960, { width: '1920px', textAlign: 'center', fontSize: '15px', lineHeight: '1.9', color: 'rgba(235,229,216,.42)', letterSpacing: '.04em' });
+    const credits = H.text(R, '图像：美国国会图书馆（卡罗尔·M·海史密斯）· 美国国家档案馆 · 美国国家航空航天局 · 荷兰国立博物馆 · 维基共享资源 —— 公有领域 / CC0<br>字体：思源宋体 · 思源黑体 · 马善政毛笔楷书 · JetBrains Mono（SIL 开放字体许可）　旁白：合成语音　音效与配乐：程序实时生成', 'mono', 0, 960, { width: '1920px', textAlign: 'center', fontSize: '15px', lineHeight: '1.9', color: 'rgba(235,229,216,.42)', letterSpacing: '.04em' });
     const a = S.at('l16'), fd = S.at('l16:反调'), sb = S.at('l17'), sb2 = S.at('l17:声部'), bye = S.at('l18'), b0 = S.beat.start, b1 = S.beat.end;
     return t => {
       // the masthead arrives upside down and turns the right way up on "反调"
