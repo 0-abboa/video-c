@@ -4,6 +4,9 @@
    playback and the offline (export) render, so they sound identical. */
 (function () {
   const SR = 48000;
+  /* Background score switch. This cut is narration + sound effects only;
+     set to true to bring the generative score back. */
+  const MUSIC_ENABLED = false;
   const { rng } = U;
   const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
 
@@ -448,6 +451,7 @@
   ];
 
   function compose(segments) {
+    if (!MUSIC_ENABLED) return [];
     const ev = [];
     const M = (t, d, fn, p) => ev.push({ kind: 'music', t, d, fn, p });
     for (const seg of segments) {

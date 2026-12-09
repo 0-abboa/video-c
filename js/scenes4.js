@@ -591,7 +591,7 @@
     logo.innerHTML = '<div class="rule" style="position:relative;width:640px;margin:0 auto 26px;background:rgba(235,229,216,.5)"></div><div class="serif" style="font-size:180px;font-weight:900;letter-spacing:.12em;line-height:1">唱唱<span style="color:var(--red)">反</span>调</div><div class="rule" style="position:relative;width:640px;margin:30px auto 0;background:rgba(235,229,216,.5)"></div>';
     const tag = H.text(R, '不为反对而反对 · 只是多一个声部', 'label', 0, 560, { width: '1920px', textAlign: 'center', letterSpacing: '.4em' });
     const end1 = H.text(R, '我们下期见', 'serif', 0, 820, { width: '1920px', textAlign: 'center', fontSize: '46px', fontWeight: 300, letterSpacing: '.5em' });
-    const credits = H.text(R, '图像：美国国会图书馆（卡罗尔·M·海史密斯）· 美国国家档案馆 · 美国国家航空航天局 · 荷兰国立博物馆 · 维基共享资源 —— 公有领域 / CC0<br>字体：思源宋体 · 思源黑体 · 马善政毛笔楷书 · JetBrains Mono（SIL 开放字体许可）　旁白：合成语音　音效与配乐：程序实时生成', 'mono', 0, 960, { width: '1920px', textAlign: 'center', fontSize: '15px', lineHeight: '1.9', color: 'rgba(235,229,216,.42)', letterSpacing: '.04em' });
+    const credits = H.text(R, '图像：美国国会图书馆（卡罗尔·M·海史密斯）· 美国国家档案馆 · 美国国家航空航天局 · 荷兰国立博物馆 · 维基共享资源 —— 公有领域 / CC0<br>字体：思源宋体 · 思源黑体 · 马善政毛笔楷书 · JetBrains Mono（SIL 开放字体许可）　旁白：合成语音　音效：程序实时生成', 'mono', 0, 960, { width: '1920px', textAlign: 'center', fontSize: '15px', lineHeight: '1.9', color: 'rgba(235,229,216,.42)', letterSpacing: '.04em' });
     const a = S.at('l16'), fd = S.at('l16:反调'), sb = S.at('l17'), sb2 = S.at('l17:声部'), bye = S.at('l18'), b0 = S.beat.start, b1 = S.beat.end;
     return t => {
       // the masthead arrives upside down and turns the right way up on "反调"
