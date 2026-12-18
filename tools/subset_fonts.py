@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Subset the (OFL) fonts to the characters this video actually uses.
 
-Source fonts are large (Noto Serif SC is ~25 MB); the subsets are a few
+Source fonts are large (Noto Sans SC is ~18 MB); the subsets are a few
 hundred KB, so the page loads instantly and works offline.
 
     tools/.venv/bin/python tools/subset_fonts.py /path/to/source/fonts
 
 Source files expected in that folder:
-    NotoSerifSC.ttf   (google/fonts ofl/notoserifsc, variable)
+    SmileySans-Oblique.ttf (得意黑, atelier-anchor/smiley-sans releases, OFL)
+    LongCang-Regular.ttf   (龙藏体, google/fonts ofl/longcang)
     NotoSansSC.ttf    (google/fonts ofl/notosanssc, variable)
     MaShanZheng.ttf   (google/fonts ofl/mashanzheng)
-    JetBrainsMono.ttf (JetBrains/JetBrainsMono, variable)
+    NotoColorEmoji.ttf (google/fonts ofl/notocoloremoji, COLR)
 """
 import sys
 from pathlib import Path
@@ -28,12 +29,15 @@ chars = set("".join(texts))
 chars |= set(chr(c) for c in range(0x20, 0x7F))
 chars |= set("，。、？！：；“”‘’《》【】（）…—·￥¥％0123456789")
 chars = "".join(sorted(c for c in chars if c.isprintable()))
+# emoji sequences need the joiner and the emoji variation selector too
+chars += "\u200d\ufe0f"
 
 JOBS = [
-    ("NotoSerifSC.ttf", "serif.woff2"),
+    ("SmileySans-Oblique.ttf", "title.woff2"),
+    ("LongCang-Regular.ttf", "hand.woff2"),
     ("NotoSansSC.ttf", "sans.woff2"),
     ("MaShanZheng.ttf", "brush.woff2"),
-    ("JetBrainsMono.ttf", "mono.woff2"),
+    ("NotoColorEmoji.ttf", "emoji.woff2"),
 ]
 OUT.mkdir(parents=True, exist_ok=True)
 for src, dst in JOBS:
@@ -42,6 +46,8 @@ for src, dst in JOBS:
     opts.layout_features = ["*"]
     opts.name_IDs = ["*"]
     opts.notdef_outline = True
+    if dst == "emoji.woff2":  # keep the COLR colour glyphs; the SVG/bitmap copies are redundant
+        opts.drop_tables += ["SVG", "CBDT", "CBLC", "sbix"]
     font = subset.load_font(str(SRC / src), opts)
     sub = subset.Subsetter(opts)
     sub.populate(text=chars)

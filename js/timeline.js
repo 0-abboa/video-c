@@ -115,7 +115,7 @@
       beat.lines.forEach(id => {
         if (skip.includes(id)) return;
         const L = lines[id];
-        chunk(L.text).forEach((c, i, arr) => {
+        chunk(L).forEach((c, i, arr) => {
           const st = L.charTimes[c.i] - .05;
           const en = i < arr.length - 1 ? L.charTimes[arr[i + 1].i] - .06 : L.end + .2;
           subs.push({ t0: Math.max(L.start - .05, st), t1: en, text: c.text, style, beat: beat.index });
@@ -124,8 +124,11 @@
     });
     T.subs = subs;
 
-    function chunk(text) {
-      const chars = [...text];
+    function chunk(L) {
+      const text = L.text, chars = [...text];
+      // display positions where a spoken word begins: the only places a long piece may be cut
+      const brk = new Set();
+      L.words.forEach(w => { const di = L.map.indexOf(w.i0); if (di > 0) brk.add(di); });
       const pieces = [];
       let buf = '', start = 0;
       chars.forEach((ch, i) => {
@@ -146,9 +149,21 @@
       merged.forEach(p => {
         const cs = [...p.raw];
         if (cs.length <= 21) { out.push(p); return; }
-        const n = Math.ceil(cs.length / 19);
-        const size = Math.ceil(cs.length / n);
-        for (let k = 0; k < n; k++) out.push({ i: p.i + k * size, raw: cs.slice(k * size, (k + 1) * size).join('') });
+        // cut near even lengths, preferring just after 、 or ”, else at a word boundary
+        const n = Math.ceil(cs.length / 19), cuts = [p.i];
+        for (let k = 1; k < n; k++) {
+          const ideal = p.i + Math.round(k * cs.length / n);
+          let best = ideal, score = 1e9;
+          for (let d = -8; d <= 8; d++) {
+            const j = ideal + d;
+            if (j <= cuts[cuts.length - 1] + 3 || j >= p.i + cs.length - 3) continue;
+            const sc = /[、”]/.test(chars[j - 1]) ? Math.abs(d) : brk.has(j) ? Math.abs(d) + 4 : null;
+            if (sc != null && sc < score) { score = sc; best = j; }
+          }
+          cuts.push(best);
+        }
+        cuts.push(p.i + cs.length);
+        for (let k = 0; k < n; k++) out.push({ i: cuts[k], raw: chars.slice(cuts[k], cuts[k + 1]).join('') });
       });
       return out.map(p => ({ i: p.i, text: p.raw.replace(/[，。；：、【】]+$/g, '').replace(/^[，。；：、【】]+/, '').replace(/[【】]/g, '').replace(/——$/, '').replace(/[，；、]/g, '  ').replace(/：/g, '  ') }))
         .filter(p => p.text.trim());

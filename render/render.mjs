@@ -5,7 +5,8 @@
  *   node render/render.mjs --stills 3,42.5    # PNG stills at those seconds
  *   node render/render.mjs --check            # one frame per beat, report errors
  *   node render/render.mjs --from 60 --to 90  # a section only
- *   options: --fps 30  --workers 4  --crf 17
+ *   options: --fps 30  --workers 4  --crf 17  --chunk 10 (seconds)  --keep (keep chunks)
+ *   An interrupted render resumes from render/out/chunks/ when run again.
  *
  * Needs Google Chrome (or set CHROME=/path/to/chrome) and the ffmpeg that
  * tools/.venv installs (or set FFMPEG=/path/to/ffmpeg).
@@ -52,7 +53,8 @@ const run = (args, opts = {}) => new Promise((res, rej) => {
   return p;
 });
 
-const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--allow-file-access-from-files', '--force-color-profile=srgb', '--hide-scrollbars', '--font-render-hinting=none'] });
+const LAUNCH_ARGS = ['--allow-file-access-from-files', '--force-color-profile=srgb', '--hide-scrollbars', '--font-render-hinting=none'];
+const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: LAUNCH_ARGS });
 try {
   const probe = await openPage(browser, 'main');
   const duration = await probe.evaluate(() => window.__duration);
@@ -98,40 +100,77 @@ try {
     console.log(`audio ${((Date.now() - t0) / 1000).toFixed(1)}s -> ${wav}`);
     await probe.close();
 
-    // ---- video, split across workers ----
+    // ---- video: 10 s chunks from a shared queue ----
+    // Each worker owns its own browser and opens a fresh page per chunk, so a
+    // crash costs one chunk, not the run. Finished chunks stay on disk: rerun
+    // the same command to resume.
     const F0 = Math.round(from * FPS), F1 = Math.round(to * FPS), total = F1 - F0;
-    const per = Math.ceil(total / WORKERS);
-    let doneFrames = 0;
+    const CH = Math.round(+arg('chunk', 10) * FPS);
+    const CHDIR = path.join(OUT, 'chunks');
+    fs.mkdirSync(CHDIR, { recursive: true });
+    const chunks = [];
+    for (let a = F0; a < F1; a += CH) {
+      const b = Math.min(F1, a + CH), file = path.join(CHDIR, `c-${String(a).padStart(6, '0')}-${String(b).padStart(6, '0')}.mp4`);
+      chunks.push({ a, b, file, done: fs.existsSync(file + '.ok') });
+    }
+    let doneFrames = chunks.filter(c => c.done).reduce((n, c) => n + c.b - c.a, 0);
+    const startDone = doneFrames;
+    if (startDone) console.log(`resuming: ${chunks.filter(c => c.done).length}/${chunks.length} chunks already rendered`);
+    const queue = chunks.filter(c => !c.done);
     const tick = setInterval(() => {
-      const el = (Date.now() - t0) / 1000, k = doneFrames / total;
-      process.stdout.write(`\rframes ${doneFrames}/${total} · ${(k * 100).toFixed(1)}% · ${el.toFixed(0)}s elapsed · ~${k > 0 ? ((el / k - el) / 60).toFixed(1) : '?'} min left   `);
+      const el = (Date.now() - t0) / 1000, k = (doneFrames - startDone) / Math.max(1, total - startDone);
+      process.stdout.write(`\rframes ${doneFrames}/${total} · ${(doneFrames / total * 100).toFixed(1)}% · ${el.toFixed(0)}s elapsed · ~${k > 0 ? ((el / k - el) / 60).toFixed(1) : '?'} min left   `);
     }, 2000);
-    const segs = await Promise.all([...Array(WORKERS)].map(async (_, w) => {
-      const a = F0 + w * per, b = Math.min(F1, a + per);
-      if (a >= b) return null;
-      const page = await openPage(browser, 'w' + w);
-      const seg = path.join(OUT, `seg-${w}.mp4`);
+    const launch = () => chromium.launch({ executablePath: CHROME, headless: true, args: LAUNCH_ARGS });
+    const renderChunk = async (br, w, c) => {
+      const page = await openPage(br, 'w' + w);
+      const tmp = c.file + '.part.mp4';
       const ff = spawn(FFMPEG, ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-        '-c:v', 'libx264', '-preset', 'medium', '-crf', String(CRF), '-pix_fmt', 'yuv420p', '-r', String(FPS), '-movflags', '+faststart', seg], { stdio: ['pipe', 'inherit', 'inherit'] });
-      const closed = new Promise((res, rej) => ff.on('close', c => (c ? rej(new Error('ffmpeg seg ' + w)) : res())));
-      for (let f = a; f < b; f++) {
-        await page.evaluate(t => window.__frame(t), f / FPS);
-        const buf = await page.screenshot({ type: 'jpeg', quality: 93 });
-        if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
-        doneFrames++;
+        '-vf', 'scale=in_range=pc:out_range=tv,format=yuv420p', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+        '-c:v', 'libx264', '-preset', 'medium', '-crf', String(CRF), '-r', String(FPS), '-movflags', '+faststart', tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
+      const closed = new Promise((res, rej) => ff.on('close', code => (code ? rej(new Error('ffmpeg chunk ' + c.a)) : res())));
+      let n = 0;
+      try {
+        for (let f = c.a; f < c.b; f++) {
+          await page.evaluate(t => window.__frame(t), f / FPS);
+          const buf = await page.screenshot({ type: 'jpeg', quality: 93, timeout: 60000 });
+          if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+          n++; doneFrames++;
+        }
+        ff.stdin.end();
+        await closed;
+      } catch (e) {
+        doneFrames -= n;
+        ff.stdin.destroy(); ff.kill('SIGKILL');
+        throw e;
+      } finally {
+        await page.close().catch(() => {});
       }
-      ff.stdin.end();
-      await closed;
-      await page.close();
-      return seg;
+      fs.renameSync(tmp, c.file); fs.writeFileSync(c.file + '.ok', '');
+    };
+    await Promise.all([...Array(WORKERS)].map(async (_, w) => {
+      let br = await launch();
+      while (queue.length) {
+        const c = queue.shift();
+        for (let tries = 0; ; tries++) {
+          try { await renderChunk(br, w, c); break; } catch (e) {
+            if (tries >= 3) throw e;
+            console.log(`\nworker ${w}: chunk at frame ${c.a} failed (${e.message.split('\n')[0]}), restarting its browser`);
+            await br.close().catch(() => {});
+            br = await launch();
+          }
+        }
+      }
+      await br.close().catch(() => {});
     }));
     clearInterval(tick);
     const list = path.join(OUT, 'segments.txt');
-    fs.writeFileSync(list, segs.filter(Boolean).map(s => `file '${s}'`).join('\n'));
+    fs.writeFileSync(list, chunks.map(c => `file '${c.file}'`).join('\n'));
     const name = arg('from') || arg('to') ? `preview-${from}-${to}.mp4` : '唱唱反调-理性爱国.mp4';
     const final = path.join(OUT, name);
-    await run(['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-i', wav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', final]);
-    segs.filter(Boolean).forEach(s => fs.unlinkSync(s)); fs.unlinkSync(list);
+    await run(['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-i', wav, '-c:v', 'copy', '-af', 'alimiter=limit=0.84:attack=1:release=60:level=0', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', final]);
+    fs.unlinkSync(list);
+    if (!arg('keep')) { chunks.forEach(c => { fs.unlinkSync(c.file); fs.unlinkSync(c.file + '.ok'); }); }
     console.log(`\ndone in ${((Date.now() - t0) / 60000).toFixed(1)} min -> ${final}`);
   }
 } finally {

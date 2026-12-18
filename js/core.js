@@ -23,6 +23,7 @@
     inExpo: t => (t <= 0 ? 0 : Math.pow(2, 10 * t - 10)),
     outBack: t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
     outBackSoft: t => { const c1 = 0.9, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
+    outBounce: t => { const n = 7.5625, d = 2.75; if (t < 1 / d) return n * t * t; if (t < 2 / d) return n * (t -= 1.5 / d) * t + .75; if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + .9375; return n * (t -= 2.625 / d) * t + .984375; },
     outElastic: t => (t === 0 || t === 1 ? t : Math.pow(2, -10 * t) * Math.sin((t * 10 - .75) * (2 * Math.PI) / 3) + 1),
   };
 
@@ -52,10 +53,15 @@
     return lerp(h(i), h(i + 1), u) * 2 - 1;
   }
 
+  /** wrap emoji sequences in .emo so they always come from the colour emoji font */
+  const emojify = html => (typeof html === 'string' && /\p{Extended_Pictographic}/u.test(html)
+    ? html.replace(/(<span class="emo"[^>]*>)([^<]*)(<\/span>)/g, (m, a, b, c) => a + b.replace(/\p{Extended_Pictographic}/gu, x => '\u0000' + x) + c)
+      .replace(/(?<!\u0000)(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*)/gu, '<span class="emo">$1</span>').replace(/\u0000/g, '')
+    : html);
   function el(tag, cls, parent, html) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
-    if (html != null) e.innerHTML = html;
+    if (html != null) e.innerHTML = emojify(html);
     if (parent) parent.appendChild(e);
     return e;
   }
@@ -109,5 +115,5 @@
   const wan = n => (n >= 10000 ? (n / 10000).toFixed(n >= 100000 ? 0 : 1) + '万' : String(Math.round(n)));
   const ts = s => { s = Math.max(0, s); const m = Math.floor(s / 60), r = Math.floor(s % 60); return `${m}:${String(r).padStart(2, '0')}`; };
 
-  window.U = { clamp, lerp, inv, smooth, E, P, rng, noise1, el, svg, pos, tf, show, chars, fmt, wan, ts };
+  window.U = { emojify, clamp, lerp, inv, smooth, E, P, rng, noise1, el, svg, pos, tf, show, chars, fmt, wan, ts };
 })();

@@ -301,8 +301,11 @@
       o.frequency.setValueAtTime(110, w); o.frequency.exponentialRampToValueAtTime(48, w + .12);
       env(gg.gain, w, .002, v, .06); o.connect(gg); gg.connect(B.sfx);
       const n = noiseSrc(B, w, .2, 2), lp = B.bq('lowpass', 1400, .6), ng = B.g(0);
-      env(ng.gain, w, .001, v * .55, .03); n.connect(lp); lp.connect(ng); ng.connect(B.sfx);
-      send(B, ng, .35, 'room'); send(B, gg, .1);
+      env(ng.gain, w, .001, v * .3, .02); n.connect(lp); lp.connect(ng); ng.connect(B.sfx);
+      const po = osc(B, 'sine', 420, w, .16), pg = B.g(0);
+      po.frequency.setValueAtTime(420, w); po.frequency.exponentialRampToValueAtTime(1150, w + .07);
+      env(pg.gain, w, .002, v * .22, .04, w + .14); po.connect(pg); pg.connect(B.sfx);
+      send(B, ng, .25, 'room'); send(B, gg, .1);
     },
     snap(B, w, p = {}) {
       const v = p.v == null ? .5 : p.v;
@@ -425,6 +428,29 @@
       lp.frequency.setValueAtTime(2000, w); lp.frequency.exponentialRampToValueAtTime(120, w + d);
       gg.gain.setValueAtTime(v, w); gg.gain.linearRampToValueAtTime(0, w + d);
       o.connect(lp); lp.connect(gg); gg.connect(B.sfx);
+    },
+    boing(B, w, p = {}) { // cartoon spring, for emoji stickers popping in
+      const v = p.v == null ? .16 : p.v, f = p.f || 220;
+      const o = osc(B, 'triangle', f, w, .5), gg = B.g(0), lfo = osc(B, 'sine', 22, w, .5), lg = B.g(0);
+      o.frequency.setValueAtTime(f * .7, w); o.frequency.exponentialRampToValueAtTime(f * 1.6, w + .12); o.frequency.exponentialRampToValueAtTime(f, w + .4);
+      lg.gain.setValueAtTime(f * .12, w); lg.gain.linearRampToValueAtTime(0, w + .45); lfo.connect(lg); lg.connect(o.frequency);
+      env(gg.gain, w, .004, v, .12, w + .5); o.connect(gg); gg.connect(B.sfx); send(B, gg, .15, 'room');
+    },
+    popper(B, w, p = {}) { // party popper: a crack, then confetti rustle
+      const v = p.v == null ? .45 : p.v, r = rng(Math.floor(w * 91));
+      const n = noiseSrc(B, w, .08, 31), hp = B.bq('highpass', 1200, .7), ng = B.g(0);
+      env(ng.gain, w, .0008, v, .018); n.connect(hp); hp.connect(ng); ng.connect(B.sfx); send(B, ng, .4);
+      for (let i = 0; i < 14; i++) {
+        const t = w + .06 + r() * .9, c = noiseSrc(B, t, .02, 40 + i), bp = B.bq('bandpass', r.range(3000, 7000), 2), cg = B.g(0);
+        env(cg.gain, t, .0005, v * .25 * r.range(.4, 1), .006); c.connect(bp); bp.connect(cg); cg.connect(B.sfx);
+      }
+    },
+    coin(B, w, p = {}) { // bright two-note coin
+      const v = p.v == null ? .14 : p.v;
+      [[988, 0], [1319, .07]].forEach(([f, dt]) => {
+        const o = osc(B, 'square', f, w + dt, .35), lp = B.bq('lowpass', 5000, .7), gg = B.g(0);
+        env(gg.gain, w + dt, .002, v, .09, w + dt + .35); o.connect(lp); lp.connect(gg); gg.connect(B.sfx);
+      });
     },
     sub(B, w, p = {}) { // long low tone that sits under a solemn moment
       const d = p.d || 6, v = p.v == null ? .18 : p.v;

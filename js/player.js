@@ -1,12 +1,12 @@
-/* player.js — mounts scenes along the timeline, drives subtitles, grain and
-   the watermark, plays audio, and exposes hooks for frame-exact export. */
+/* player.js — mounts scenes along the timeline, drives subtitles, the chapter
+   progress bar and the watermark, plays audio, and exposes hooks for frame-exact export. */
 (async function () {
   const $ = s => document.querySelector(s);
   const Q = new URLSearchParams(location.search);
   const EXPORT = Q.has('export');
   if (EXPORT) document.body.classList.add('export');
 
-  const stage = $('#stage'), scenesEl = $('#scenes'), subsEl = $('#subs'), bug = $('#bug'), grain = $('#grain');
+  const stage = $('#stage'), scenesEl = $('#scenes'), subsEl = $('#subs'), bug = $('#bug'), prog = $('#prog');
   let showSubs = !Q.has('nosubs');
 
   function fit() {
@@ -20,28 +20,31 @@
   window.TL = T;
 
   /* ---------- assets ---------- */
-  const IMGS = ['earth-city-lights.jpg', 'exclusion-act-1882.jpg', 'liangkai-sericulture-scroll.jpg', 'loc-reading-room.jpg', 'moth-on-cocoon.jpg', 'only-one-barred-out-1882.jpg', 'reeling-silk-photo.jpg', 'roanoke-city-market.jpg', 'seattle-public-market.jpg'];
+  const IMGS = ['cocoons.jpg', 'earth-city-lights.jpg', 'exclusion-act-1882.jpg', 'greenhouse.jpg', 'liangkai-sericulture-scroll.jpg', 'loc-reading-room.jpg', 'moth-on-cocoon.jpg', 'nanjing-road.jpg', 'only-one-barred-out-1882.jpg',
+    'phones-walking.jpg', 'reeling-silk-photo.jpg', 'roanoke-city-market.jpg', 'septa-platform.jpg'];
   const keep = [];
   const imgReady = Promise.all(IMGS.map(f => { const i = new Image(); i.src = 'media/img/' + f; keep.push(i); return i.decode().catch(() => console.warn('image failed', f)); }));
   const fontReady = Promise.all([
-    document.fonts.load('900 40px NSerif', '理性爱国'), document.fonts.load('300 40px NSerif', '理性'), document.fonts.load('500 40px NSans', '理性'),
-    document.fonts.load('40px Brush', '受害者'), document.fonts.load('500 20px Mono', 'ABC'),
+    document.fonts.load('40px Title', '理性爱国'), document.fonts.load('40px Hand', '错误'), document.fonts.load('900 40px NSans', '理性'), document.fonts.load('700 40px NSans', '理性'),
+    document.fonts.load('500 40px NSans', '理性'), document.fonts.load('40px Brush', '受害者'), document.fonts.load('40px Emoji', '😂'),
   ]).then(() => document.fonts.ready);
   const voiceReady = AUDIO.decodeVoices(VOICE);
 
-  /* ---------- grain ---------- */
-  const grainTiles = [...Array(8)].map((_, k) => {
-    const c = document.createElement('canvas'); c.width = c.height = 256;
-    const g = c.getContext('2d'), d = g.createImageData(256, 256), r = U.rng(500 + k);
-    for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
-    g.putImageData(d, 0, 0);
-    return `url(${c.toDataURL()})`;
+  /* ---------- chapter progress bar (the kind every 知识区 video has) ---------- */
+  const segs = [];
+  T.beats.forEach(b => { if (b.bar) segs.push({ name: b.bar, t0: b.start }); });
+  segs.forEach((g, i) => { g.t1 = i < segs.length - 1 ? segs[i + 1].t0 : T.duration; });
+  const span = segs.length ? segs[segs.length - 1].t1 - segs[0].t0 : 1;
+  segs.forEach(g => {
+    g.el = document.createElement('div'); g.el.className = 'seg';
+    g.el.style.width = `calc(${((g.t1 - g.t0) / span * 100).toFixed(3)}% - 3px)`;
+    g.el.innerHTML = `<div class="fill"></div><span>${g.name}</span>`;
+    g.fill = g.el.firstChild; prog.appendChild(g.el);
   });
-
   /* ---------- scenes ---------- */
   const live = new Map();
-  const NOBUG = new Set(['open', 'notThis', 'prison', 'coat', 'nameReveal', 'titleCard', 'chapter', 'logo', 'dates', 'heartache', 'bigQuestion', 'coldFact']);
-  const INKBUG = new Set(['disclaimer', 'symptoms', 'syllabus', 'safetyNet', 'noNet', 'stamps', 'confidence', 'eyesOpen']);
+  const NOBUG = new Set(['open', 'notThis', 'prison', 'coat', 'nameReveal', 'titleCard', 'chapter', 'logo', 'bigQuestion', 'hesitate']);
+  const NOBAR = new Set(['open', 'notThis', 'prison', 'coat', 'nameReveal', 'titleCard', 'chapter', 'logo']);
   function mount(beat) {
     const root = document.createElement('div');
     root.className = 'scene'; root.dataset.beat = beat.id; root.style.zIndex = beat.index;
@@ -52,7 +55,7 @@
     try { update = fn ? fn(S) : (console.warn('missing scene', beat.scene), () => {}); } catch (e) { console.error('scene build failed', beat.scene, e); }
     return { root, update };
   }
-  let lastSub = null, lastGrain = -1;
+  let lastSub = null;
   function render(t) {
     let active = null;
     for (const beat of T.beats) {
@@ -70,20 +73,17 @@
     if (showSubs) for (const s of T.subs) { if (t >= s.t0 && t < s.t1) { sub = s; break; } }
     if (sub !== lastSub) {
       lastSub = sub;
-      subsEl.innerHTML = sub ? `<span class="sub ${sub.style}">${sub.text.replace(/“([^”]*)”/g, '<q>“$1”</q>')}</span>` : '';
+      subsEl.innerHTML = sub ? `<span class="sub">${sub.text.replace(/“([^”]*)”/g, '<q>“$1”</q>')}</span>` : '';
     }
-    // watermark
+    // watermark + progress bar
     const sc = active ? active.scene : '';
     bug.style.opacity = active && !NOBUG.has(sc) ? 1 : 0;
-    bug.classList.toggle('ink', INKBUG.has(sc));
-    // grain at 24 fps
-    const gf = Math.floor(t * 24);
-    if (gf !== lastGrain) {
-      lastGrain = gf;
-      const r = U.rng(gf + 1);
-      grain.style.backgroundImage = grainTiles[gf % 8];
-      grain.style.transform = `translate(${Math.floor(r() * 64)}px,${Math.floor(r() * 64)}px)`;
-    }
+    prog.style.opacity = active && !NOBAR.has(sc) ? 1 : 0;
+    segs.forEach(g => {
+      const k = Math.max(0, Math.min(1, (t - g.t0) / (g.t1 - g.t0)));
+      g.fill.style.width = (k * 100).toFixed(2) + '%';
+      g.el.classList.toggle('on', k > .5);
+    });
   }
 
   await Promise.all([imgReady, fontReady]);
